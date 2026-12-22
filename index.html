@@ -1,3 +1,38 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мои смены</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#e0527a;--bg:#f6f4fa;--t:#1d1926;--g:#ffffff8c;--l:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14111c;--t:#f3f0fa;--g:#ffffff12;--l:#ffffff2e;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:500 15px Manrope,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:calc(16px + env(safe-area-inset-top)) 14px 100px;max-width:480px;margin:auto}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 5%,color-mix(in srgb,var(--a) 65%,transparent),transparent 45%),radial-gradient(circle at 100% 45%,color-mix(in srgb,var(--a) 35%,#58c7ff55),transparent 45%),radial-gradient(circle at 15% 100%,color-mix(in srgb,var(--a) 40%,#ffd36e66),transparent 45%)}
+.c,nav,#sheet{background:var(--g);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--l);box-shadow:inset 0 1px 1px var(--l),0 8px 30px #0002}
+.c{border-radius:26px;padding:16px;margin-bottom:12px}
+h2{font-size:16px;margin-bottom:10px}
+b,.big{font-family:Unbounded,Manrope,sans-serif;font-weight:600}
+.big{font-size:32px;margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{border:1px solid var(--l);border-radius:18px;padding:12px;background:var(--g)}
+small{opacity:.7}
+button,input{font:inherit;color:inherit;border:1px solid var(--l);background:var(--g);border-radius:14px;padding:10px 12px;min-height:42px}
+input{width:130px;min-width:0}input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--a)}
+.on{background:var(--a)!important;color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal button{padding:0;height:46px}
+.cal .w{background:color-mix(in srgb,var(--a) 38%,transparent)}.cal .now{outline:2px solid var(--t)}
+.cal i{display:block;width:5px;height:5px;border-radius:9px;background:var(--t);margin:2px auto 0}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:452px;margin:auto;border-radius:30px;padding:6px;display:flex;gap:6px}
+nav button{flex:1;border:0;border-radius:24px}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:auto;max-height:85vh;overflow:auto;border-radius:30px 30px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+#sheet[hidden]{display:none}
+.st button{width:42px;padding:0}.st input{width:60px;text-align:center}
+.bar{height:8px;border-radius:9px;background:var(--a)}
+</style></head><body>
+<main id="app"></main><div id="sheet" hidden></div><nav id="nav"></nav>
 <script>
 const $=s=>document.querySelector(s),KEY='smeny1';
 const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -71,4 +106,5 @@ document.onchange=ev=>{const t=ev.target,id=t.id,v=t.value;
 for(let d=new Date(S.start+'T12:00');key(d)<today;d.setDate(d.getDate()+1)){const k=key(d);if(S.days[k]&&S.days[k].r==null)S.days[k].r=+S.rate}
 draw();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-</script>
+</script></body></html>
+
